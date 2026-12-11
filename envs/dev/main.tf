@@ -4,6 +4,7 @@ resource "kubernetes_namespace_v1" "checkout" {
     labels = {
       team        = "checkout"
       environment = "dev"
+      tier        = "web"
     }
   }
 }
@@ -35,5 +36,15 @@ resource "kubernetes_limit_range_v1" "checkout" {
       default         = { memory = "256Mi" }
       default_request = { cpu = "100m", memory = "128Mi" }
     }
+  }
+}
+
+resource "kubernetes_config_map_v1" "checkout_contact" {
+  metadata {
+    name      = "team-contact"
+    namespace = kubernetes_namespace_v1.checkout.metadata[0].name
+  }
+  data = {
+    oncall = "#checkout-oncall"
   }
 }
