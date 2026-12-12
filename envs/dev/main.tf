@@ -1,11 +1,18 @@
+locals {
+  team      = "checkout"
+  namespace = "${local.team}-${var.environment}"
+
+  labels = {
+    team                           = local.team
+    environment                    = var.environment
+    "app.kubernetes.io/managed-by" = "terraform"
+  }
+}
+
 resource "kubernetes_namespace_v1" "checkout" {
   metadata {
-    name = "checkout-dev"
-    labels = {
-      team        = "checkout"
-      environment = "dev"
-      tier        = "web"
-    }
+    name   = local.namespace
+    labels = merge(local.labels, { tier = "web" })
   }
 }
 
@@ -17,9 +24,9 @@ resource "kubernetes_resource_quota_v1" "checkout" {
 
   spec {
     hard = {
-      pods              = "10"
-      "requests.cpu"    = "2"
-      "requests.memory" = "2Gi"
+      pods              = tostring(var.checkout_quota.pods)
+      "requests.cpu"    = var.checkout_quota.cpu
+      "requests.memory" = var.checkout_quota.memory
     }
   }
 }
