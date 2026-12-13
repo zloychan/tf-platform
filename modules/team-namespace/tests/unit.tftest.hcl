@@ -31,3 +31,15 @@ run "rejects_unknown_environment" {
 
   expect_failures = [var.environment]
 }
+run "deployer_cannot_read_secrets" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for rule in kubernetes_role_v1.deployer.rule :
+      !contains(rule.resources, "secrets") &&
+      !contains(rule.resources, "*")
+    ])
+    error_message = "The deployer role must not include secrets or wildcard resources."
+  }
+}
