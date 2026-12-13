@@ -5,6 +5,7 @@ locals {
     team                           = var.team
     environment                    = var.environment
     "app.kubernetes.io/managed-by" = "terraform"
+    "platformengr.com/kit"         = "v1"
   }
 }
 
