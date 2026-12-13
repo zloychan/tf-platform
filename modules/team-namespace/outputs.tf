@@ -9,3 +9,8 @@ output "deployer_service_account" {
 output "viewer_groups" {
   value = ["team-${var.team}"]
 }
+
+output "quota_pods" {
+  description = "Pod quota allocated to the team."
+  value       = var.quota.pods
+}

@@ -13,3 +13,8 @@ variable "kube_context" {
   type        = string
   default     = "kind-tf"
 }
+variable "cluster_pod_capacity" {
+  description = "Pod capacity budget."
+  type        = number
+  default     = 110
+}
