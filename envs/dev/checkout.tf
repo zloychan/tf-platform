@@ -1,7 +1,7 @@
 resource "kubernetes_config_map_v1" "checkout_contact" {
   metadata {
     name      = "team-contact"
-    namespace = kubernetes_namespace_v1.checkout.metadata[0].name
+    namespace = module.checkout.namespace
   }
 
   data = {
@@ -17,7 +17,7 @@ ephemeral "random_password" "checkout_db" {
 resource "kubernetes_secret_v1" "checkout_db" {
   metadata {
     name      = "checkout-db"
-    namespace = kubernetes_namespace_v1.checkout.metadata[0].name
+    namespace = module.checkout.namespace
   }
 
   data_wo          = { password = ephemeral.random_password.checkout_db.result }
