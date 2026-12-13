@@ -46,12 +46,12 @@ resource "kubernetes_limit_range_v1" "checkout" {
   }
 }
 
-resource "kubernetes_config_map_v1" "checkout_contact" {
-  metadata {
-    name      = "team-contact"
-    namespace = kubernetes_namespace_v1.checkout.metadata[0].name
-  }
-  data = {
-    oncall = "#checkout-oncall"
-  }
-}
+# resource "kubernetes_config_map_v1" "checkout_contact" {
+#   metadata {
+#     name      = "team-contact"
+#     namespace = kubernetes_namespace_v1.checkout.metadata[0].name
+#   }
+#   data = {
+#     oncall = "#checkout-oncall"
+#   }
+# }
