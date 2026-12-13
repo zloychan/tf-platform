@@ -38,7 +38,7 @@ resource "kubernetes_role_v1" "deployer" {
 
   rule {
     api_groups = [""]
-    resources  = ["configmaps", "services"]
+    resources  = ["configmaps", "services", "secrets"]
     verbs      = ["get", "list", "watch", "create", "update", "patch", "delete"]
   }
 
