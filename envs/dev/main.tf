@@ -11,6 +11,6 @@ module "catalog" {
   environment = var.environment
 
   quota = {
-    pods = 5
+    pods = 20
   }
 }
