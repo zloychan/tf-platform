@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: terraform
+    directories: ["/envs/dev", "/envs/prod"]
+    schedule:
+      interval: weekly
