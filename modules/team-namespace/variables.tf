@@ -34,3 +34,9 @@ variable "quota" {
     error_message = "quota.pods must be between 1 and 50."
   }
 }
+
+variable "name_override" {
+  description = "Only for namespaces that existed before this module. Leave unset for new teams."
+  type        = string
+  default     = null
+}

@@ -1,5 +1,5 @@
 locals {
-  namespace = "${var.team}-${var.environment}"
+  namespace = coalesce(var.name_override, "${var.team}-${var.environment}")
 
   labels = {
     team                           = var.team
