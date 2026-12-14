@@ -1,9 +1,6 @@
 check "quotas_fit_the_cluster" {
   assert {
-    condition = sum([
-      module.checkout.quota_pods,
-      module.catalog.quota_pods
-    ]) <= var.cluster_pod_capacity
+    condition = sum([for m in [module.checkout, module.catalog, module.search] : m.quota_pods]) <= var.cluster_pod_capacity
 
     error_message = "Total team quotas exceed the pod capacity budget."
   }

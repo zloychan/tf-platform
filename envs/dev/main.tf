@@ -14,3 +14,9 @@ module "catalog" {
     pods = 20
   }
 }
+module "search" {
+  source = "../../modules/team-namespace"
+
+  team        = "search"
+  environment = var.environment
+}
