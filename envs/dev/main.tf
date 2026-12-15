@@ -21,13 +21,6 @@ module "search" {
   environment = var.environment
 }
 
-module "reporting" {
-  source = "../../modules/team-namespace"
-
-  team          = "reporting"
-  environment   = var.environment
-  name_override = "reporting"
-}
 module "payments" {
   source = "../../modules/team-namespace"
 
