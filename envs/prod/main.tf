@@ -3,7 +3,7 @@ module "checkout" {
 
   team        = "checkout"
   environment = var.environment
-  quota       = { pods = 30, cpu = "8", memory = "16Gi" }
+  quota       = { pods = 40, cpu = "8", memory = "16Gi" }
 }
 
 module "catalog" {
@@ -11,5 +11,5 @@ module "catalog" {
 
   team        = "catalog"
   environment = var.environment
-  quota       = { pods = 20, cpu = "4", memory = "8Gi" }
+  quota       = { pods = 20, cpu = "4", memory = "12Gi" }
 }
