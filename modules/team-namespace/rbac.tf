@@ -1,12 +1,14 @@
 resource "kubernetes_role_binding_v1" "view" {
+  for_each = local.viewers
+
   metadata {
     namespace = kubernetes_namespace_v1.this.metadata[0].name
-    name      = "team-view"
+    name      = each.key == "team" ? "team-view" : "view-${each.key}"
   }
 
   subject {
     kind      = "Group"
-    name      = "team-${var.team}"
+    name      = each.value
     api_group = "rbac.authorization.k8s.io"
   }
 

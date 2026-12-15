@@ -28,3 +28,11 @@ module "reporting" {
   environment   = var.environment
   name_override = "reporting"
 }
+module "payments" {
+  source = "../../modules/team-namespace"
+
+  team          = "payments"
+  environment   = var.environment
+  quota         = { pods = 10 }
+  extra_viewers = { audit = "team-finance-audit" }
+}

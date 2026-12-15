@@ -43,3 +43,15 @@ run "deployer_cannot_read_secrets" {
     error_message = "The deployer role must not include secrets or wildcard resources."
   }
 }
+run "extra_viewer_gets_a_second_binding" {
+  command = plan
+
+  variables {
+    extra_viewers = { audit = "team-finance-audit" }
+  }
+
+  assert {
+    condition     = length(kubernetes_role_binding_v1.view) == 2
+    error_message = "Expected one binding for the team and one for the extra group."
+  }
+}
