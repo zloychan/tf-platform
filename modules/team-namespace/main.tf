@@ -1,6 +1,6 @@
 locals {
-  namespace = coalesce(var.name_override, "${var.team}-${var.environment}")
-
+  namespace     = coalesce(var.name_override, "${var.team}-${var.environment}")
+  deployer_name = "deployer"
   labels = {
     team                           = var.team
     environment                    = var.environment
@@ -13,7 +13,11 @@ resource "kubernetes_namespace_v1" "this" {
   metadata {
     name   = local.namespace
     labels = local.labels
+    annotations = {
+      "platformengr.com/deployer" = local.deployer_name
+    }
   }
+
   lifecycle {
     prevent_destroy = true
   }

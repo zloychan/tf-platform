@@ -20,7 +20,7 @@ resource "kubernetes_role_binding_v1" "view" {
 resource "kubernetes_service_account_v1" "deployer" {
   metadata {
     namespace = kubernetes_namespace_v1.this.metadata[0].name
-    name      = "deployer"
+    name      = local.deployer_name
   }
 }
 
