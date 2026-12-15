@@ -40,3 +40,8 @@ variable "name_override" {
   type        = string
   default     = null
 }
+variable "extra_viewers" {
+  description = "Additional viewer groups keyed by a short name. The team key is reserved."
+  type        = map(string)
+  default     = {}
+}

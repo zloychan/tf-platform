@@ -7,7 +7,7 @@ output "deployer_service_account" {
 }
 
 output "viewer_groups" {
-  value = ["team-${var.team}"]
+  value = values(local.viewers)
 }
 
 output "quota_pods" {

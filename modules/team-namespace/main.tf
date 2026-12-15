@@ -7,6 +7,7 @@ locals {
     "app.kubernetes.io/managed-by" = "terraform"
     "platformengr.com/kit"         = "v1"
   }
+  viewers = merge({ team = "team-${var.team}" }, var.extra_viewers)
 }
 
 resource "kubernetes_namespace_v1" "this" {

@@ -13,3 +13,11 @@ module "catalog" {
   environment = var.environment
   quota       = { pods = 20, cpu = "4", memory = "12Gi" }
 }
+module "payments" {
+  source = "../../modules/team-namespace"
+
+  team          = "payments"
+  environment   = var.environment
+  quota         = { pods = 30 }
+  extra_viewers = { audit = "team-finance-audit" }
+}
